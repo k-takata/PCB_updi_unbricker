@@ -77,9 +77,9 @@ See “Usage” for detailed procedures.
 | C3, C6 | 2 | 0.1 μF | 1608M |
 | C5 | 1 | 10 μF | 2012M, ≥ 25 V |
 | C7 | 1 | 33 pF | 1608M |
-| D1, D3-D5 | 4 | [BAT43WS](https://jlcpcb.com/partdetail/hongjiacheng-BAT43WS/C7502693) | (Or [SD103AWS](https://jlcpcb.com/partdetail/hongjiacheng-SD103AWS/C7420360)) SOD-323 |
+| D1, D3-D5 | 4 | [BAT43WS](https://jlcpcb.com/partdetail/hongjiacheng-BAT43WS/C7502693) | (Or [SD103AWS](https://jlcpcb.com/partdetail/hongjiacheng-SD103AWS/C7420360)) Small signal Schottky diode, SOD-323 |
 | D2 | 1 | [BZT52C5V6](https://jlcpcb.com/partdetail/hongjiacheng-BZT52C5V6/C19077402) | 5.6 V Zener diode, SOD-123, for overvoltage protection (\*1) |
-| D6 | 1 | [1N5819WS](https://jlcpcb.com/partdetail/GuangdongHottech-1N5819WS/C191023) | SOD-323, ≥ 300 mA |
+| D6 | 1 | [1N5819WS](https://jlcpcb.com/partdetail/GuangdongHottech-1N5819WS/C191023) | Schottky diode, SOD-323, ≥ 300 mA |
 | D7 | 1 | [BZT52C3V6](https://jlcpcb.com/partdetail/hongjiacheng-BZT52C3V6/C19077397) | (Or [MM1Z3V6](https://jlcpcb.com/partdetail/hongjiacheng-MM1Z3V6/C22379457)) 3.6 V Zener diode, SOD-123; adjust value as needed for LED (3.0 V to 3.6 V) (\*2) |
 | D8 | 1 | [NCD0805R1](https://jlcpcb.com/partdetail/85425-NCD0805R1/C84256) | Red LED, 2012M, VDD voltage indicator |
 | D9 | 1 | [KT-0805G](https://jlcpcb.com/partdetail/Hubei_KENTOElec-KT0805G/C2297) | Green LED, 2012M, VDD voltage indicator |
@@ -88,7 +88,7 @@ See “Usage” for detailed procedures.
 | D12 | 1 | Optional | 3.6 V Zener diode, DO-35 (\*2) |
 | D13 | 1 | Optional | 7.5 V Zener diode, DO-41 (\*3) |
 | D14 | 1 | [KT-0805Y](https://jlcpcb.com/partdetail/Hubei_KENTOElec-KT0805Y/C2296) | Yellow LED, 2012M, HV indicator |
-| F1 | 1 | [SMD1206P050TF](https://jlcpcb.com/partdetail/21511-SMD1206P050TF/C20799) | Resettable fuse, 0.5 A |
+| F1 | 1 | [SMD1206P050TF](https://jlcpcb.com/partdetail/21511-SMD1206P050TF/C20799) | Resettable fuse, 0.5 A, 3216M |
 | J1 | 1 | [TYPE-C16PIN](https://jlcpcb.com/partdetail/SHOUHAN-TYPEC16PIN/C393939) | USB Type-C receptacle |
 | J2 | 1 |  | 1 × 3 pin header for selecting the programming target |
 | J3 | 1 |  | [L-shaped 1 × 6 pin socket](https://akizukidenshi.com/catalog/g/g109862/) for TTL serial connection |
@@ -100,7 +100,7 @@ See “Usage” for detailed procedures.
 | (Q1, Q2) | - | - | Not used |
 | Q3, Q6, Q8 | 3 | [BSS138](https://jlcpcb.com/partdetail/hongjiacheng-BSS138/C7420339) | N-ch MOSFET |
 | Q5, Q7 | 2 | [BSS84](https://jlcpcb.com/partdetail/hongjiacheng-BSS84/C7420340) | P-ch MOSFET |
-| Q4 | 1 | [AO3401A](https://jlcpcb.com/partdetail/Alpha_OmegaSemicon-AO3401A/C15127) | P-ch MOSFET |
+| Q4 | 1 | [AO3401A](https://jlcpcb.com/partdetail/Alpha_OmegaSemicon-AO3401A/C15127) | P-ch power MOSFET |
 | R1, R15 | 2 | 470 Ω | 1608M |
 | R2, R3 | 2 | 5.1 kΩ | 1608M |
 | R4 | 1 | 100 kΩ | 1608M |
@@ -113,7 +113,7 @@ See “Usage” for detailed procedures.
 | R13 | 1 | 220 Ω | 1608M; adjust according to LED (47 Ω to 220 Ω) |
 | R14 | 1 | 15 kΩ | 1608M; adjust according to LED |
 | SW1-SW3 | 3 | [SS-12D00G3](https://akizukidenshi.com/catalog/g/g115707/) | Slide switch, SPDT, PCB mount |
-| SW4 | 1 |  | Push button switch |
+| SW4 | 1 |  | Push button switch, 6 mm, START button |
 | SW5 | 1 | MSS23D18 | Slide switch, DP3T |
 | U1 | 1 | [CH340K](https://jlcpcb.com/partdetail/WCH_Jiangsu_Qin_Heng-CH340K/C968586) | |
 | U2 | 1 | [AMS1117-3.3](https://jlcpcb.com/partdetail/Advanced_MonolithicSystems-AMS1117_33/C6186) | Or LM1117GS-3.3 |

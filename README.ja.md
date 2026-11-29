@@ -85,9 +85,9 @@ J2は、ファームウェア書き込み時には FW 側、UPDI書込み時に�
 |C3,C6      |   2|0.1μF|1608M|
 |C5         |   1|10μF |2012M, ≧25V|
 |C7         |   1|33pF  |1608M|
-|D1,D3-D5   |   4|[BAT43WS](https://jlcpcb.com/partdetail/hongjiacheng-BAT43WS/C7502693)|(あるいは [SD103AWS](https://jlcpcb.com/partdetail/hongjiacheng-SD103AWS/C7420360)) SOD-323|
+|D1,D3-D5   |   4|[BAT43WS](https://jlcpcb.com/partdetail/hongjiacheng-BAT43WS/C7502693)|(あるいは [SD103AWS](https://jlcpcb.com/partdetail/hongjiacheng-SD103AWS/C7420360)) 小信号ショットキーダイオード、SOD-323|
 |D2         |   1|[BZT52C5V6](https://jlcpcb.com/partdetail/hongjiacheng-BZT52C5V6/C19077402)|5.6Vツェナーダイオード、SOD-123、過電圧保護用 (\*1)|
-|D6         |   1|[1N5819WS](https://jlcpcb.com/partdetail/GuangdongHottech-1N5819WS/C191023)|SOD-323, ≧300mA|
+|D6         |   1|[1N5819WS](https://jlcpcb.com/partdetail/GuangdongHottech-1N5819WS/C191023)|ショットキーダイオード、SOD-323, ≧300mA|
 |D7         |   1|[BZT52C3V6](https://jlcpcb.com/partdetail/hongjiacheng-BZT52C3V6/C19077397)|(あるいは [MM1Z3V6](https://jlcpcb.com/partdetail/hongjiacheng-MM1Z3V6/C22379457)) 3.6Vツェナーダイオード、SOD-123、LEDに合わせて値は適宜調整 (3.0 - 3.6V) (\*2)|
 |D8         |   1|[NCD0805R1](https://jlcpcb.com/partdetail/85425-NCD0805R1/C84256)|赤色LED、2012M、VDD電圧インジケーター|
 |D9         |   1|[KT-0805G](https://jlcpcb.com/partdetail/Hubei_KENTOElec-KT0805G/C2297)|緑色LED、2012M、VDD電圧インジケーター|
@@ -96,7 +96,7 @@ J2は、ファームウェア書き込み時には FW 側、UPDI書込み時に�
 |D12        |   1|任意  |3.6Vツェナーダイオード、DO-35 (\*2)|
 |D13        |   1|任意  |7.5Vツェナーダイオード、DO-41 (\*3)|
 |D14        |   1|[KT-0805Y](https://jlcpcb.com/partdetail/Hubei_KENTOElec-KT0805Y/C2296)|黄色LED、2012M、HVインジケーター|
-|F1         |   1|[SMD1206P050TF](https://jlcpcb.com/partdetail/21511-SMD1206P050TF/C20799)|リセッタブルヒューズ 0.5A|
+|F1         |   1|[SMD1206P050TF](https://jlcpcb.com/partdetail/21511-SMD1206P050TF/C20799)|リセッタブルヒューズ 0.5A、3216M|
 |J1         |   1|[TYPE-C16PIN](https://jlcpcb.com/partdetail/SHOUHAN-TYPEC16PIN/C393939)|USB Type-Cレセプタクル|
 |J2         |   1|      |ピンヘッダー 1x3、書き込み先切り替え用|
 |J3         |   1|      |[L型ピンソケット 1x6](https://akizukidenshi.com/catalog/g/g109862/)、TTLシリアル接続用|
@@ -108,7 +108,7 @@ J2は、ファームウェア書き込み時には FW 側、UPDI書込み時に�
 |(Q1,Q2)    |   -|-    |欠番|
 |Q3,Q6,Q8   |   3|[BSS138](https://jlcpcb.com/partdetail/hongjiacheng-BSS138/C7420339)|Nch MOSFET|
 |Q5,Q7      |   2|[BSS84](https://jlcpcb.com/partdetail/hongjiacheng-BSS84/C7420340) |Pch MOSFET|
-|Q4         |   1|[AO3401A](https://jlcpcb.com/partdetail/Alpha_OmegaSemicon-AO3401A/C15127)|Pch MOSFET|
+|Q4         |   1|[AO3401A](https://jlcpcb.com/partdetail/Alpha_OmegaSemicon-AO3401A/C15127)|PchパワーMOSFET|
 |R1,R15     |   2|470Ω |1608M|
 |R2,R3      |   2|5.1kΩ|1608M|
 |R4         |   1|100kΩ|1608M|
@@ -121,7 +121,7 @@ J2は、ファームウェア書き込み時には FW 側、UPDI書込み時に�
 |R13        |   1|220Ω |1608M、LEDに合わせて値は適宜調整 (47 - 220Ω)|
 |R14        |   1|15kΩ |1608M、LEDに合わせて値は適宜調整|
 |SW1-SW3    |   3|[SS-12D00G3](https://akizukidenshi.com/catalog/g/g115707/)|スライドスイッチ 1回路2接点 基板用|
-|SW4        |   1|      |プッシュスイッチ|
+|SW4        |   1|      |プッシュスイッチ 6mm、STARTボタン|
 |SW5        |   1|MSS23D18|スライドスイッチ DP3T|
 |U1         |   1|[CH340K](https://jlcpcb.com/partdetail/WCH_Jiangsu_Qin_Heng-CH340K/C968586)||
 |U2         |   1|[AMS1117-3.3](https://jlcpcb.com/partdetail/Advanced_MonolithicSystems-AMS1117_33/C6186)|あるいはLM1117GS-3.3|
@@ -160,16 +160,16 @@ AVR Dx/Exシリーズの場合、デバイスがロックされているとNVMPR
 
 **UPDI/RESETピンの仕様**
 
-| シリーズ | UPDIピンのGPIO変更 | 該当ピン（UPDI / RESET） | 制御ヒューズ | RESET分離・復旧条件（HVパルス） |
+| シリーズ | UPDIピンのGPIO変更 | 該当ピン (UPDI / RESET) | 制御ヒューズ | RESET分離・復旧条件 (HVパルス) |
 | :--- | :---: | :--- | :--- | :--- |
-| **AVR DA / DB** | **不可** | UPDI専用 / PF6 (RESET) | `SYSCFG0`（`UPDIPINCFG`なし） | 常にUPDIとして動作（PF6はRESET/GPIO切替可） |
-| **AVR DD / DU** | **可能** | PF7 (UPDI) / PF6 (RESET) | `SYSCFG0.UPDIPINCFG = 0` | 復旧には**PF6 (RESET) にHVパルス（≦8.5V）**が必要 |
-| **AVR EA / EB** | **可能** | PF7 (UPDI) / PF6 (RESET) | `SYSCFG0.UPDIPINCFG = 0` | 復旧には**PF6 (RESET) にHVパルス（≦8.5V）**が必要 |
-| **AVR LA** | **可能** | PF7 (UPDI) / PF6 (RESET) | `PINCFG.UPDIPINCFG = 0` | 復旧には**PF6 (RESET) にHVパルス（≦8.5V）**が必要 |
-| **megaAVR 0** | **不可** | UPDI専用 / PF6 (RESET) | `SYSCFG0`（`UPDIPINCFG`なし） | 常にUPDIとして動作（PF6はRESET/GPIO切替可） |
-| **tinyAVR 0 / 1**<br>（全パッケージ） | **可能** | **PA0**（UPDI / RESET / GPIO 共通） | `SYSCFG0.RSTPINCFG[1:0]`<br>・`0x0`: GPIO / `0x1`: UPDI / `0x2`: RESET | **RESET分離不可**。GPIO/RESET設定時は**PA0に12VのHVパルス**で復旧 |
-| **tinyAVR 2**<br>（14ピン品） | **可能** | **PA0**（UPDI / RESET / GPIO 共通） | `SYSCFG0.RSTPINCFG[1:0]`<br>・`0x0`: GPIO / `0x1`: UPDI / `0x2`: RESET | **RESET分離不可**。GPIO/RESET設定時は**PA0に9V〜12VのHVパルス**で復旧 |
-| **tinyAVR 2**<br>（20・24ピン品） | **可能** | **PA0**（UPDI / RESET / GPIO 共通）<br>**PB4**（代替RESETピン） | `SYSCFG0.RSTPINCFG[1:0]`<br>・`0x3`: **UPDI(PA0)＋RESET(PB4)** | **PB4を外部RESETとして分離可能**。PA0変更時はPA0へ9V〜12VのHVパルス印加で復旧 |
+| **AVR DA / DB** | **不可** | UPDI専用 / PF6 (RESET) | `SYSCFG0` (`UPDIPINCFG`なし) | 常にUPDIとして動作 (PF6はRESET/GPIO切替可) |
+| **AVR DD / DU** | **可能** | PF7 (UPDI) / PF6 (RESET) | `SYSCFG0.UPDIPINCFG = 0` | 復旧には **PF6 (RESET) にHVパルス (≦8.5V)** が必要 |
+| **AVR EA / EB** | **可能** | PF7 (UPDI) / PF6 (RESET) | `SYSCFG0.UPDIPINCFG = 0` | 復旧には **PF6 (RESET) にHVパルス (≦8.5V)** が必要 |
+| **AVR LA** | **可能** | PF7 (UPDI) / PF6 (RESET) | `PINCFG.UPDIPINCFG = 0` | 復旧には **PF6 (RESET) にHVパルス (≦8.5V)** が必要 |
+| **megaAVR 0** | **不可** | UPDI専用 / PF6 (RESET) | `SYSCFG0` (`UPDIPINCFG`なし) | 常にUPDIとして動作 (PF6はRESET/GPIO切替可) |
+| **tinyAVR 0 / 1**<br>(全パッケージ) | **可能** | **PA0** (UPDI / RESET / GPIO 共通) | `SYSCFG0.RSTPINCFG[1:0]`<br>・`0x0`: GPIO / `0x1`: UPDI / `0x2`: RESET | **RESET分離不可**。GPIO/RESET設定時は**PA0に12VのHVパルス**で復旧 |
+| **tinyAVR 2**<br>(14ピン品) | **可能** | **PA0** (UPDI / RESET / GPIO 共通) | `SYSCFG0.RSTPINCFG[1:0]`<br>・`0x0`: GPIO / `0x1`: UPDI / `0x2`: RESET | **RESET分離不可**。GPIO/RESET設定時は**PA0に9V〜12VのHVパルス**で復旧 |
+| **tinyAVR 2**<br>(20・24ピン品) | **可能** | **PA0** (UPDI / RESET / GPIO 共通) <br>**PB4** (代替RESETピン) | `SYSCFG0.RSTPINCFG[1:0]`<br>・`0x3`: **UPDI (PA0) + RESET (PB4)** | **PB4を外部RESETとして分離可能**。PA0変更時はPA0へ9V〜12VのHVパルス印加で復旧 |
 
 **参考資料:**
 
