@@ -123,7 +123,7 @@ J2は、ファームウェア書き込み時には FW 側、UPDI書込み時に�
 |SW1-SW3    |   3|[SS-12D00G3](https://akizukidenshi.com/catalog/g/g115707/)|スライドスイッチ 1回路2接点 基板用|
 |SW4        |   1|      |プッシュスイッチ 6mm、STARTボタン|
 |SW5        |   1|MSS23D18|スライドスイッチ DP3T|
-|U1         |   1|[CH340K](https://jlcpcb.com/partdetail/WCH_Jiangsu_Qin_Heng-CH340K/C968586)||
+|U1         |   1|[CH340K](https://jlcpcb.com/partdetail/WCH_Jiangsu_Qin_Heng-CH340K/C968586)|USBシリアル変換IC|
 |U2         |   1|[AMS1117-3.3](https://jlcpcb.com/partdetail/Advanced_MonolithicSystems-AMS1117_33/C6186)|あるいはLM1117GS-3.3|
 |U3         |   1|[74LVC1G3157](https://jlcpcb.com/partdetail/JSMSEMI-SN74LVC1G3157DBVRJSM/C44512789)|アナログスイッチ (SPDT)|
 |U4         |   1|[ATtiny402-SSNR](https://jlcpcb.com/partdetail/MicrochipTech-ATTINY402SSNR/C616056)|あるいは[ATtiny412-SSNR](https://jlcpcb.com/partdetail/MicrochipTech-ATTINY412SSNR/C1337190)|
@@ -169,7 +169,7 @@ AVR Dx/Exシリーズの場合、デバイスがロックされているとNVMPR
 | **megaAVR 0** | **不可** | UPDI専用 / PF6 (RESET) | `SYSCFG0` (`UPDIPINCFG`なし) | 常にUPDIとして動作 (PF6はRESET/GPIO切替可) |
 | **tinyAVR 0 / 1**<br>(全パッケージ) | **可能** | **PA0** (UPDI / RESET / GPIO 共通) | `SYSCFG0.RSTPINCFG[1:0]`<br>・`0x0`: GPIO / `0x1`: UPDI / `0x2`: RESET | **RESET分離不可**。GPIO/RESET設定時は**PA0に12VのHVパルス**で復旧 |
 | **tinyAVR 2**<br>(14ピン品) | **可能** | **PA0** (UPDI / RESET / GPIO 共通) | `SYSCFG0.RSTPINCFG[1:0]`<br>・`0x0`: GPIO / `0x1`: UPDI / `0x2`: RESET | **RESET分離不可**。GPIO/RESET設定時は**PA0に9V〜12VのHVパルス**で復旧 |
-| **tinyAVR 2**<br>(20・24ピン品) | **可能** | **PA0** (UPDI / RESET / GPIO 共通) <br>**PB4** (代替RESETピン) | `SYSCFG0.RSTPINCFG[1:0]`<br>・`0x3`: **UPDI (PA0) + RESET (PB4)** | **PB4を外部RESETとして分離可能**。PA0変更時はPA0へ9V〜12VのHVパルス印加で復旧 |
+| **tinyAVR 2**<br>(20・24ピン品) | **可能** | **PA0** (UPDI / RESET / GPIO 共通)<br>**PB4** (代替RESETピン) | `SYSCFG0.RSTPINCFG[1:0]`<br>・`0x3`: **UPDI (PA0) + RESET (PB4)** | **PB4を外部RESETとして分離可能**。PA0変更時はPA0へ9V〜12VのHVパルス印加で復旧 |
 
 **参考資料:**
 
