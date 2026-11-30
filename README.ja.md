@@ -85,10 +85,10 @@ J2は、ファームウェア書き込み時には FW 側、UPDI書込み時に�
 |C3,C6      |   2|0.1μF|1608M|
 |C5         |   1|10μF |2012M, ≧25V|
 |C7         |   1|33pF  |1608M|
-|D1,D3-D5   |   4|[BAT43WS](https://jlcpcb.com/partdetail/hongjiacheng-BAT43WS/C7502693)|(あるいは [SD103AWS](https://jlcpcb.com/partdetail/hongjiacheng-SD103AWS/C7420360)) 小信号ショットキーダイオード、SOD-323|
+|D1,D3-D5   |   4|[BAT43WS](https://jlcpcb.com/partdetail/hongjiacheng-BAT43WS/C7502693)|(あるいは[SD103AWS](https://jlcpcb.com/partdetail/hongjiacheng-SD103AWS/C7420360)) 小信号ショットキーダイオード、SOD-323|
 |D2         |   1|[BZT52C5V6](https://jlcpcb.com/partdetail/hongjiacheng-BZT52C5V6/C19077402)|5.6Vツェナーダイオード、SOD-123、過電圧保護用 (\*1)|
 |D6         |   1|[1N5819WS](https://jlcpcb.com/partdetail/GuangdongHottech-1N5819WS/C191023)|ショットキーダイオード、SOD-323, ≧300mA|
-|D7         |   1|[BZT52C3V6](https://jlcpcb.com/partdetail/hongjiacheng-BZT52C3V6/C19077397)|(あるいは [MM1Z3V6](https://jlcpcb.com/partdetail/hongjiacheng-MM1Z3V6/C22379457)) 3.6Vツェナーダイオード、SOD-123、LEDに合わせて値は適宜調整 (3.0 - 3.6V) (\*2)|
+|D7         |   1|[BZT52C3V6](https://jlcpcb.com/partdetail/hongjiacheng-BZT52C3V6/C19077397)|(あるいは[MM1Z3V6](https://jlcpcb.com/partdetail/hongjiacheng-MM1Z3V6/C22379457)) 3.6Vツェナーダイオード、SOD-123、LED (D8)に合わせて値は適宜調整 (3.0 - 3.6V) (\*2)|
 |D8         |   1|[NCD0805R1](https://jlcpcb.com/partdetail/85425-NCD0805R1/C84256)|赤色LED、2012M、VDD電圧インジケーター|
 |D9         |   1|[KT-0805G](https://jlcpcb.com/partdetail/Hubei_KENTOElec-KT0805G/C2297)|緑色LED、2012M、VDD電圧インジケーター|
 |D10        |   1|[BZT52C7V5](https://jlcpcb.com/partdetail/hongjiacheng-BZT52C7V5/C19077405)|7.5Vツェナーダイオード、SOD-123 (\*3)|
@@ -96,8 +96,8 @@ J2は、ファームウェア書き込み時には FW 側、UPDI書込み時に�
 |D12        |   1|任意  |3.6Vツェナーダイオード、DO-35 (\*2)|
 |D13        |   1|任意  |7.5Vツェナーダイオード、DO-41 (\*3)|
 |D14        |   1|[KT-0805Y](https://jlcpcb.com/partdetail/Hubei_KENTOElec-KT0805Y/C2296)|黄色LED、2012M、HVインジケーター|
-|F1         |   1|[SMD1206P050TF](https://jlcpcb.com/partdetail/21511-SMD1206P050TF/C20799)|リセッタブルヒューズ 0.5A、3216M|
-|J1         |   1|[TYPE-C16PIN](https://jlcpcb.com/partdetail/SHOUHAN-TYPEC16PIN/C393939)|USB Type-Cレセプタクル|
+|F1         |   1|[SMD1206P050TF](https://jlcpcb.com/partdetail/21511-SMD1206P050TF/C20799)|(あるいは[MF-NSMF050-2](https://akizukidenshi.com/catalog/g/g115300/)) リセッタブルヒューズ 0.5A、3216M|
+|J1         |   1|[TYPE-C16PIN](https://jlcpcb.com/partdetail/SHOUHAN-TYPEC16PIN/C393939)|(あるいは[5077CR-16-SMC2-BK-TR](https://akizukidenshi.com/catalog/g/g114356/)) USB Type-Cレセプタクル|
 |J2         |   1|      |ピンヘッダー 1x3、書き込み先切り替え用|
 |J3         |   1|      |[L型ピンソケット 1x6](https://akizukidenshi.com/catalog/g/g109862/)、TTLシリアル接続用|
 |J5         |   1|      |ピンソケット 1x3、ATtiny UPDI接続用|
@@ -108,25 +108,25 @@ J2は、ファームウェア書き込み時には FW 側、UPDI書込み時に�
 |(Q1,Q2)    |   -|-    |欠番|
 |Q3,Q6,Q8   |   3|[BSS138](https://jlcpcb.com/partdetail/hongjiacheng-BSS138/C7420339)|Nch MOSFET|
 |Q5,Q7      |   2|[BSS84](https://jlcpcb.com/partdetail/hongjiacheng-BSS84/C7420340) |Pch MOSFET|
-|Q4         |   1|[AO3401A](https://jlcpcb.com/partdetail/Alpha_OmegaSemicon-AO3401A/C15127)|PchパワーMOSFET|
+|Q4         |   1|[AO3401A](https://jlcpcb.com/partdetail/Alpha_OmegaSemicon-AO3401A/C15127)|(あるいは[SSM3J332R](https://akizukidenshi.com/catalog/g/g115985/)) PchパワーMOSFET|
 |R1,R15     |   2|470Ω |1608M|
 |R2,R3      |   2|5.1kΩ|1608M|
 |R4         |   1|100kΩ|1608M|
 |R5         |   1|220Ω|1608M|
 |R6-R8,R16-R20| 8|10kΩ |1608M|
-|R9         |   1|2.7kΩ|1608M、LEDに合わせて値は適宜調整|
+|R9         |   1|2.7kΩ|1608M、LED (D14)に合わせて値は適宜調整|
 |R10        |   1|470kΩ 1% |1608M (\*5)|
 |R11        |   1|10MΩ 1% |1608M (\*5)|
 |R12        |   1|51kΩ 1%|1608M (\*5)|
-|R13        |   1|220Ω |1608M、LEDに合わせて値は適宜調整 (47 - 220Ω)|
-|R14        |   1|15kΩ |1608M、LEDに合わせて値は適宜調整|
+|R13        |   1|220Ω |1608M、LED (D8)に合わせて値は適宜調整 (47 - 220Ω)|
+|R14        |   1|15kΩ |1608M、LED (D9)に合わせて値は適宜調整|
 |SW1-SW3    |   3|[SS-12D00G3](https://akizukidenshi.com/catalog/g/g115707/)|スライドスイッチ 1回路2接点 基板用|
 |SW4        |   1|      |プッシュスイッチ 6mm、STARTボタン|
-|SW5        |   1|MSS23D18|スライドスイッチ DP3T|
-|U1         |   1|[CH340K](https://jlcpcb.com/partdetail/WCH_Jiangsu_Qin_Heng-CH340K/C968586)|USBシリアル変換IC|
-|U2         |   1|[AMS1117-3.3](https://jlcpcb.com/partdetail/Advanced_MonolithicSystems-AMS1117_33/C6186)|あるいはLM1117GS-3.3|
-|U3         |   1|[74LVC1G3157](https://jlcpcb.com/partdetail/JSMSEMI-SN74LVC1G3157DBVRJSM/C44512789)|アナログスイッチ (SPDT)|
-|U4         |   1|[ATtiny402-SSNR](https://jlcpcb.com/partdetail/MicrochipTech-ATTINY402SSNR/C616056)|あるいは[ATtiny412-SSNR](https://jlcpcb.com/partdetail/MicrochipTech-ATTINY412SSNR/C1337190)|
+|SW5        |   1|[MSS23D18](https://aliexpress.com/item/4000697177928.html)|スライドスイッチ DP3T|
+|U1         |   1|[CH340K](https://jlcpcb.com/partdetail/WCH_Jiangsu_Qin_Heng-CH340K/C968586)|([AliExpress](https://aliexpress.com/item/1005006003024628.html)) USBシリアル変換IC|
+|U2         |   1|[AMS1117-3.3](https://jlcpcb.com/partdetail/Advanced_MonolithicSystems-AMS1117_33/C6186)|(あるいは[LM1117GS-3.3](https://akizukidenshi.com/catalog/g/g116989/)) 3.3Vレギュレーター|
+|U3         |   1|[74LVC1G3157](https://jlcpcb.com/partdetail/JSMSEMI-SN74LVC1G3157DBVRJSM/C44512789)|([AliExpress](https://aliexpress.com/item/4000580902520.html)) アナログスイッチ (SPDT)、SOT-23-6|
+|U4         |   1|[ATtiny402-SSNR](https://jlcpcb.com/partdetail/MicrochipTech-ATTINY402SSNR/C616056)|あるいは[ATtiny412-SSNR](https://jlcpcb.com/partdetail/MicrochipTech-ATTINY412SSNR/C1337190) ([AliExpress](https://aliexpress.com/item/1005004626533107.html))|
 |U5         |   1|[TPS61040DBVR](https://jlcpcb.com/partdetail/TexasInstruments-TPS61040DBVR/C7722)|ステップアップコンバーター|
 
 (\*1) D2またはD11のどちらか一方を実装する。  
