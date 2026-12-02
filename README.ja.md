@@ -4,7 +4,7 @@
 
 ## 概要
 
-AVR DD, DU, EA, EBシリーズ (とおそらくLAシリーズ) の7.5V高電圧 (HV) プログラミング、およびモダンATtinyシリーズ (tinyAVR 0/1/2シリーズ) の12V HVプログラミングに対応したUPDI (Unified Program and Debug Interface) 書き込み装置です。
+AVR DD, DU, EA, EB, LAシリーズの7.5V高電圧 (HV) プログラミング、およびモダンATtinyシリーズ (tinyAVR 0/1/2シリーズ) の12V HVプログラミングに対応したUPDI (Unified Program and Debug Interface) 書き込み装置です。
 意図的あるいは事故によりUPDIピンの設定を変更してしまい、通常のUPDI書き込み装置で書き込みができなくなってしまったデバイスに対し、HVパルスを注入することで、再度書き込みができるようにします。
 
 UPDI部分の回路は[UPDI Adapter for AE-CH9102F (Rev. 3)](https://github.com/k-takata/PCB_UPDI_for_AE-CH9102F)の回路を基にしており、RTS信号による自動切り替え機能を備えています。
@@ -185,6 +185,8 @@ AVR Dx/Exシリーズの場合、デバイスがロックされているとNVMPR
   - AVR64DD28
 * AVR EB シリーズ
   - AVR16EB14
+* AVR LA シリーズ
+  - AVR16LA14
 * tinyAVR 0 シリーズ
   - ATtiny1604
   - ATtiny402
@@ -415,7 +417,7 @@ AVR64DD28のUPDIピンの設定は、SYSCFG0ヒューズのUPDIPINCFGビット�
 
 #### ヒューズ読み込み
 
-SYSCFG0を読むには `-U fuse5:r:-:h` を指定します。
+SYSCFG0を読むには `-U fuse5:r:-:h` (あるいは `-U syscfg0:r:-:h`) を指定します。
 `fuse5` がSYSCFG0を示し、`r` は読み込み、`-` は標準出力、`h` は16進数を意味します。
 
 ```
@@ -1021,6 +1023,85 @@ AVR64DD28とほぼ同じため省略します。`-p` オプションの違いに
 #### ロックとUPDIピンのGPIOへの変更
 
 AVR64DD28とほぼ同じため省略します。`-p` オプションとSYSCFG0ヒューズの値の違いには注意してください。
+
+
+### AVR16LA14
+
+AVR LAシリーズを扱うにはAVRDUDE v8.2以降が必要です。ここではv8.3を使用します。
+
+AVR16LA14のUPDIピンの設定は、PINCFGヒューズのUPDIPINCFGビットで行います。
+
+デバイス名は `-p 16la14` を指定します。
+
+#### ヒューズ読み込み
+
+PINCFGを読むには `-U fuse3:r:-:h` (あるいは `-U pincfg:r:-:h`) を指定します。
+`fuse2` がPINCFGを示し、`r` は読み込み、`-` は標準出力、`h` は16進数を意味します。
+
+```
+> avrdude -c serialupdi -p 16la14 -P COM8 -b 115200 -v -U fuse3:r:-:h
+Avrdude version 8.3
+Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
+
+User configuration file is not provided/readable
+
+Using port            : COM8
+Using programmer      : serialupdi
+Setting baud rate     : 115200
+AVR part              : AVR16LA14
+Programming modes     : SPM, UPDI
+Programmer type       : serialupdi
+Description           : SerialUPDI
+NVM type 5: 24-bit, page oriented
+Entering NVM programming mode
+Chip silicon revision: 1.1
+
+AVR device initialized and ready to accept instructions
+Device signature = 1E 94 54 (AVR16LA14)
+Reading fuse3/pincfg memory ...
+Writing 1 byte to output file <stdout>
+0x2
+Leaving NVM programming mode
+
+Avrdude done.  Thank you.
+```
+
+PINCFGのデフォルト値である0x02が設定されていることが分かります。
+
+#### UPDIピンをGPIOに変更
+
+UPDIPINCFGビット(Bit 1)を1から0に変更し、UPDIピンをGPIOに変更してみます。
+`-U fuse3:w:0x00:m` でPINCFGの値を0x00に変更します。`w` は書き込み、`m` は即値を意味します。
+
+```
+> avrdude -c serialupdi -p 16la14 -P COM8 -b 115200 -v -U fuse3:w:0x00:m
+Avrdude version 8.3
+Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
+
+User configuration file is not provided/readable
+
+Using port            : COM8
+Using programmer      : serialupdi
+Setting baud rate     : 115200
+AVR part              : AVR16LA14
+Programming modes     : SPM, UPDI
+Programmer type       : serialupdi
+Description           : SerialUPDI
+NVM type 5: 24-bit, page oriented
+Entering NVM programming mode
+Chip silicon revision: 1.1
+
+AVR device initialized and ready to accept instructions
+Device signature = 1E 94 54 (AVR16LA14)
+Reading 1 byte for fuse3/pincfg from input file 0x00
+in 1 section [0, 0]
+Writing 1 byte (0x00) to fuse3/pincfg, 1 byte written, 1 verified
+Leaving NVM programming mode
+
+Avrdude done.  Thank you.
+```
+
+残りの例はAVR64DD28とほぼ同じため省略します。`-p` オプションとヒューズの名前と値の違いに注意してください。
 
 
 ## トラブルシューティング

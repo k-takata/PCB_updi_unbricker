@@ -4,7 +4,7 @@
 
 ## Overview
 
-This board is a UPDI programmer for AVR DD, DU, EA, and EB-series (and maybe LA-series) 7.5 V high-voltage (HV) programming and modern ATtiny-series (tinyAVR 0/1/2) 12 V HV programming.
+This board is a UPDI programmer for AVR DD, DU, EA, EB, and LA-series 7.5 V high-voltage (HV) programming and modern ATtiny-series (tinyAVR 0/1/2) 12 V HV programming.
 It injects HV pulses to restore programming capability when the UPDI pin has been accidentally or deliberately reconfigured, preventing normal UPDI programming with a standard UPDI tool.
 
 The UPDI section of the circuit is based on the design from [UPDI Adapter for AE-CH9102F (Rev. 3)](https://github.com/k-takata/PCB_UPDI_for_AE-CH9102F), and it includes an automatic mode switch controlled by the RTS signal.
@@ -175,6 +175,8 @@ For AVR Dx/Ex series, locked devices may not accept the NVMPROG key in some case
   - AVR64DD28
 * AVR EB series
   - AVR16EB14
+* AVR LA series
+  - AVR16LA14
 * tinyAVR 0 series
   - ATtiny1604
   - ATtiny402
@@ -397,7 +399,7 @@ Use `-p 64dd28` to specify the device name.
 
 #### Reading the fuse
 
-To read SYSCFG0, specify `-U fuse5:r:-:h`.
+To read SYSCFG0, specify `-U fuse5:r:-:h` (or `-U syscfg0:r:-:h`).
 `fuse5` indicates SYSCFG0, `r` means read, `-` means standard output, and `h` means hexadecimal output.
 
 ```
@@ -1000,6 +1002,85 @@ Also, the register for lock control is called Key Bits, and it is 1 byte.
 #### Lock and GPIO reconfiguration of the UPDI pin
 
 This is almost the same as AVR64DD28, so it is omitted here. Be careful about the difference in the `-p` option and the SYSCFG0 fuse value.
+
+
+### AVR16LA14
+
+AVRDUDE v8.2 or later is required for AVR LA series. v8.3 is used here.
+
+For AVR16LA14, the UPDI pin setting is controlled by the UPDIPINCFG bit in the PINCFG fuse.
+
+Use `-p 16la14` to specify the device name.
+
+#### Reading the fuse
+
+To read PINCFG, specify `-U fuse3:r:-:h` (or `-U pincfg:r:-:h`).
+`fuse3` indicates PINCFG, `r` means read, `-` means standard output, and `h` means hexadecimal output.
+
+```
+> avrdude -c serialupdi -p 16la14 -P COM8 -b 115200 -v -U fuse3:r:-:h
+Avrdude version 8.3
+Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
+
+User configuration file is not provided/readable
+
+Using port            : COM8
+Using programmer      : serialupdi
+Setting baud rate     : 115200
+AVR part              : AVR16LA14
+Programming modes     : SPM, UPDI
+Programmer type       : serialupdi
+Description           : SerialUPDI
+NVM type 5: 24-bit, page oriented
+Entering NVM programming mode
+Chip silicon revision: 1.1
+
+AVR device initialized and ready to accept instructions
+Device signature = 1E 94 54 (AVR16LA14)
+Reading fuse3/pincfg memory ...
+Writing 1 byte to output file <stdout>
+0x2
+Leaving NVM programming mode
+
+Avrdude done.  Thank you.
+```
+
+The default value of PINCFG is 0x02.
+
+#### Change the UPDI pin to GPIO
+
+Change the UPDIPINCFG bit (Bit 1) from 1 to 0 to switch the UPDI pin to GPIO.
+Use `-U fuse3:w:0x00:m` to set PINCFG to 0x00. `w` means write, and `m` means immediate value.
+
+```
+> avrdude -c serialupdi -p 16la14 -P COM8 -b 115200 -v -U fuse3:w:0x00:m
+Avrdude version 8.3
+Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
+
+User configuration file is not provided/readable
+
+Using port            : COM8
+Using programmer      : serialupdi
+Setting baud rate     : 115200
+AVR part              : AVR16LA14
+Programming modes     : SPM, UPDI
+Programmer type       : serialupdi
+Description           : SerialUPDI
+NVM type 5: 24-bit, page oriented
+Entering NVM programming mode
+Chip silicon revision: 1.1
+
+AVR device initialized and ready to accept instructions
+Device signature = 1E 94 54 (AVR16LA14)
+Reading 1 byte for fuse3/pincfg from input file 0x00
+in 1 section [0, 0]
+Writing 1 byte (0x00) to fuse3/pincfg, 1 byte written, 1 verified
+Leaving NVM programming mode
+
+Avrdude done.  Thank you.
+```
+
+The remaining examples are almost the same as AVR64DD28, so they are omitted here. Be careful about the difference in the `-p` option, the fuse name, and the value.
 
 
 ## Troubleshooting
