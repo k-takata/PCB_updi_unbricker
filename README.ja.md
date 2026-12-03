@@ -45,7 +45,7 @@ J2は、ファームウェア書き込み時には FW 側、UPDI書込み時に�
 
 ## クイックスタート
 
-初回のみ、先に本基板側マイコン(U4)へファームウェアを書き込んでください。
+初回のみ、先に本基板側マイコン (U4) へファームウェアを書き込んでください。
 
 1. J2を**FW**側に設定する。
 2. Arduino IDEで`src/updi_unbricker/updi_unbricker.ino`を開き、ボードとChipを適切に選択する。
@@ -140,18 +140,19 @@ J2は、ファームウェア書き込み時には FW 側、UPDI書込み時に�
 
 UPDI (Unified Program and Debug Interface)は、比較的新しいAVRで使われる書き込み方式です。
 
-UPDIには専用のピンを使用しますが、UPDIピンはfuseの設定でGPIOピンに変更することも可能です。しかし、UPDIを無効化してしまうと、次回UPDIで書き込みを行うには特殊な方法でUPDIを有効化する必要があります。そのための方法が高電圧(HV)プログラミングです。
+UPDIには専用のピンを使用しますが、UPDIピンはfuseの設定でGPIOピンに変更することも可能です。しかし、UPDIを無効化してしまうと、次回UPDIで書き込みを行うには特殊な方法でUPDIを有効化する必要があります。そのための方法が高電圧 (HV) プログラミングです。
 
 HVプログラミングには2種類あり、1つはATtinyシリーズで使用されている、UPDIピンに12Vのパルスを与える方式で、もう1つはAVR Dx/Exシリーズで使用されている、RESETピンに7.5Vのパルスを与える方式です。
 
 1. ATtinyシリーズ:  
-   パワーオンリセット(POR)から8.8ms以内にUPDIピンに12Vパルス(100μs - 1ms)を与える。  
+   パワーオンリセット (POR) から8.8ms以内にUPDIピンに12Vパルス (100μs - 1ms) を与える。  
    PORから時間内にパルスを与えなければ、ピンの機能と干渉する可能性がある。
 2. AVR Dx/Exシリーズ:  
-   RESETピンに7.5Vパルス(10μs以上)を与えてから65ms以内に有効なUPDIキーを送出する。  
+   RESETピンに7.5Vパルス (10μs以上) を与えてから65ms以内に有効なUPDIキーを送出する。  
    時間内にUPDIキーの送出まで終わらなければ、自動的にリセットが掛かる。  
    (UPDIキーには、Chip Eraseキー、NVMPROGキー、USERROW-Writeキーの3種類がある。)  
-   ATtinyとは異なり、独立したRESETピンが存在し、出力として使用することはできないので、PORからHVパルスまでの時間的制約はない。
+   ATtinyとは異なり、独立したRESETピンが存在し、出力として使用することはできないので、PORからHVパルスまでの時間的制約はない。  
+   (本書では「AVR Dx/Ex」にAVR LAシリーズも含みます。LAシリーズも同じHVプログラミング方式 (RESETピンに7.5Vパルス) です。)
 
 本機は安全のため、ATtinyとAVR Dx/Exでは別のコネクターに接続するようになっています。
 また処理を簡略化するため、ATtinyとAVR Dx/ExのどちらもPORを行ってからHVパルスを与え、その後、NVMPROGキーを送出するようになっています。PORはAVR Dx/Exには不要ですし、NVMPROGキーの送出はATtinyには不要ですが、悪影響はないはずです。
@@ -402,7 +403,7 @@ J3の6番ピンの機能はJ4にジャンパーピンを挿すことでRTSかDTR
 (先頭の `> ` はプロンプトです。入力は不要です。)
 
 書き込み装置は `serialupdi` を指定します。  
-デバイス名（パーツ名）は後述します。  
+デバイス名 (パーツ名) は後述します。  
 ポート名は、例えばWindowsであれば `COM8` のようになります。  
 ボーレートは `115200` または `230400` などが良いでしょう。それ以上は上手く動かないようです。  
 `-v` は詳細表示のためのオプションです。  
@@ -452,7 +453,7 @@ SYSCFG0のデフォルト値は0xd0ですが、現在は0xd9が設定されて�
 
 #### UPDIピンをGPIOに変更
 
-UPDIPINCFGビット(Bit 4)を1から0に変更し、UPDIピンをGPIOに変更してみます。
+UPDIPINCFGビット (Bit 4) を1から0に変更し、UPDIピンをGPIOに変更してみます。
 `-U fuse5:w:0xc9:m` でSYSCFG0の値を0xc9に変更します。`w` は書き込み、`m` は即値を意味します。
 
 ```
@@ -917,7 +918,7 @@ SYSCFG0のデフォルト値である0xf6が設定されていることが分か
 
 #### UPDIピンをGPIOに変更
 
-RSTPINCFGビット(Bit 3:2)を1から0に変更し、UPDIピンをGPIOに変更してみます。
+RSTPINCFGビット (Bit 3:2) を1から0に変更し、UPDIピンをGPIOに変更してみます。
 `-U fuse5:w:0xf2:m` でSYSCFG0の値を0xf2に変更します。`w` は書き込み、`m` は即値を意味します。
 
 なお、RSTPINCFGビットを2に変更すれば (SYSCFG0: 0xfa)、UPDIピンはRESETピンになります。
@@ -1036,7 +1037,7 @@ AVR16LA14のUPDIピンの設定は、PINCFGヒューズのUPDIPINCFGビットで
 #### ヒューズ読み込み
 
 PINCFGを読むには `-U fuse3:r:-:h` (あるいは `-U pincfg:r:-:h`) を指定します。
-`fuse2` がPINCFGを示し、`r` は読み込み、`-` は標準出力、`h` は16進数を意味します。
+`fuse3` がPINCFGを示し、`r` は読み込み、`-` は標準出力、`h` は16進数を意味します。
 
 ```
 > avrdude -c serialupdi -p 16la14 -P COM8 -b 115200 -v -U fuse3:r:-:h
@@ -1070,7 +1071,7 @@ PINCFGのデフォルト値である0x02が設定されていることが分か�
 
 #### UPDIピンをGPIOに変更
 
-UPDIPINCFGビット(Bit 1)を1から0に変更し、UPDIピンをGPIOに変更してみます。
+UPDIPINCFGビット (Bit 1) を1から0に変更し、UPDIピンをGPIOに変更してみます。
 `-U fuse3:w:0x00:m` でPINCFGの値を0x00に変更します。`w` は書き込み、`m` は即値を意味します。
 
 ```
@@ -1241,13 +1242,13 @@ MLCCはタンタルコンデンサに比べてESRが低いため、AMS1117が発
 
 ### 致命的な問題
 
-執筆時点(2026年9月)の[DxCore](https://github.com/SpenceKonde/DxCore)の最新版である1.6.2には、AVR DDシリーズで使えないという致命的な問題があります。
+執筆時点 (2026年9月) の[DxCore](https://github.com/SpenceKonde/DxCore)の最新版である1.6.2には、AVR DDシリーズで使えないという致命的な問題があります。
 問題は2つあり、1つはエラーが発生して書き込みできないというもので、もう1つはfuseの設定が間違っていてUPDIピンが無効化されてしまうというものです。
 
 * [On 1.6.2 upload to AVR64DD14 fails with prog.py: error: unrecognized arguments · Issue #629 · SpenceKonde/DxCore](https://github.com/SpenceKonde/DxCore/issues/629)
 * [Add missing zero-bit in SYSCFG0 for DD-chips by felias-fogg · Pull Request #638 · SpenceKonde/DxCore](https://github.com/SpenceKonde/DxCore/pull/638)
 
-1つ目の問題だけを直して書き込みを行うと、2つ目の問題により、UPDIでの書き込みができなくなってしまいます。今回このプロジェクト(とその[前身のプロジェクト](https://github.com/k-takata/PCB_avr_dx_unbricker))を立てたのは、まさにこの問題に対処するためでした。
+1つ目の問題だけを直して書き込みを行うと、2つ目の問題により、UPDIでの書き込みができなくなってしまいます。今回このプロジェクト (とその[前身のプロジェクト](https://github.com/k-takata/PCB_avr_dx_unbricker)) を立てたのは、まさにこの問題に対処するためでした。
 
 上記2点を両方修正すれば、AVR DDシリーズでもDxCore 1.6.2が使えるようになります。
 
@@ -1280,7 +1281,7 @@ MLCCはタンタルコンデンサに比べてESRが低いため、AMS1117が発
 
 この修正は、ボードマネージャでDxCoreを更新したり再インストールすると上書きされてしまうため、そのような場合には修正を再適用する必要があります。
 
-DxCore 1.6.xの新機能（例えばAVR DUシリーズへの対応）が必要なのであれば、修正版がリリースされるまではこの方法で対処してください。新機能が不要であれば、DxCore 1.5.11を使う方がお勧めです。
+DxCore 1.6.xの新機能 (例えばAVR DUシリーズへの対応) が必要なのであれば、修正版がリリースされるまではこの方法で対処してください。新機能が不要であれば、DxCore 1.5.11を使う方がお勧めです。
 
 
 ### その他の問題
@@ -1322,7 +1323,7 @@ Rev. 3での変更点は以下の通りです。
 Rev. 2での変更点は以下の通りです。
 
 * PCBA用にダイオード、抵抗、コンデンサーを表面実装部品に変更。  
-  （スルーホール部品は手で実装することを想定）
+  (スルーホール部品は手で実装することを想定)
 * 部品点数の削減のため、ステップアップコンバーターをMC34063AからMT3608Lに変更。
 * 基板サイズを75%に縮小。
 
@@ -1353,7 +1354,7 @@ UPDI HVプログラミングに対応したプロジェクトや参考情報へ�
 
 ### ATtiny専用
 
-12V系HVプログラミングに対応したプロジェクトはかなりたくさんあります。以下はその一部です。（ただし、POR後、規定時間内にHVパルスを与えるようになっているものはあまり多くありません。これをパワーサイクルHV (PCHV) と呼ぶ人もいます。）
+12V系HVプログラミングに対応したプロジェクトはかなりたくさんあります。以下はその一部です。(ただし、POR後、規定時間内にHVパルスを与えるようになっているものはあまり多くありません。これをパワーサイクルHV (PCHV) と呼ぶ人もいます。)
 
 * [todopapa/UPDI_HV_WRITER-w-RESET: This is a new AVR ATTINY series UPDI programmer with HV pulse injection avility on power on reset timing.](https://github.com/todopapa/UPDI_HV_WRITER-w-RESET)
 * [DIY Arduino Nano HV UPDI Programmer - Electronics-Lab](https://www.electronics-lab.com/diy-arduino-nano-hv-updi-programmer/)

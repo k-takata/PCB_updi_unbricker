@@ -142,7 +142,8 @@ There are two types of HV programming. One is the 12 V pulse applied to the UPDI
    Apply a 7.5 V pulse to the RESET pin for at least 10 μs, then send a valid UPDI key within 65 ms.  
    If the UPDI key transmission is not completed in time, a reset is triggered automatically.  
    (The UPDI key includes three types: the Chip Erase key, the NVMPROG key, and the USERROW-Write key.)  
-   Unlike ATtiny devices, AVR Dx/Ex series have a separate RESET pin, and it cannot be used as an output pin; there are no POR-to-HV-pulse timing restrictions.
+   Unlike ATtiny devices, AVR Dx/Ex series have a separate RESET pin, and it cannot be used as an output pin; there are no POR-to-HV-pulse timing restrictions.  
+   (In this document, "AVR Dx/Ex" also includes the AVR LA series, which uses the same HV programming method (a 7.5 V pulse on the RESET pin).)
 
 For safety, this board uses separate connectors for ATtiny and AVR Dx/Ex devices.
 For simplified processing, this board resets both ATtiny and AVR Dx/Ex devices with POR, then applies an HV pulse, and finally sends the NVMPROG key. POR is unnecessary for AVR Dx/Ex, and sending the NVMPROG key is unnecessary for ATtiny, but it should be harmless.
