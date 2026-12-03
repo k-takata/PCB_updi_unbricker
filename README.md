@@ -381,7 +381,7 @@ Here is an example of setting fuses using [AVRDUDE](https://github.com/avrdudes/
 
 The command used in this example is:
 
-```
+```console
 > avrdude -c <programmer> -p <device name> -P <port name> -b <baud rate> -v -U <memory operation>
 ```
 
@@ -405,7 +405,7 @@ Use `-p 64dd28` to specify the device name.
 To read SYSCFG0, specify `-U fuse5:r:-:h` (or `-U syscfg0:r:-:h`).
 `fuse5` indicates SYSCFG0, `r` means read, `-` means standard output, and `h` means hexadecimal output.
 
-```
+```console
 > avrdude -c serialupdi -p 64dd28 -P COM8 -b 115200 -v -U fuse5:r:-:h
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -440,7 +440,7 @@ The default value of SYSCFG0 is 0xd0, but it is currently set to 0xd9.
 Change the UPDIPINCFG bit (Bit 4) from 1 to 0 to switch the UPDI pin to GPIO.
 Use `-U fuse5:w:0xc9:m` to set SYSCFG0 to 0xc9. `w` means write, and `m` means immediate value.
 
-```
+```console
 > avrdude -c serialupdi -p 64dd28 -P COM8 -b 115200 -v -U fuse5:w:0xc9:m
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -472,7 +472,7 @@ Avrdude done.  Thank you.
 
 Read SYSCFG0 again. Since the UPDI pin has been changed to GPIO, the UPDI link cannot be established and the read fails.
 
-```
+```console
 > avrdude -c serialupdi -p 64dd28 -P COM8 -b 115200 -v -U fuse5:r:-:h
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -503,7 +503,7 @@ With that state, change the UPDIPINCFG bit back to 1 and restore the UPDI pin.
 
 Use `-U fuse5:w:0xd9:m` to set SYSCFG0 back to 0xd9.
 
-```
+```console
 > avrdude -c serialupdi -p 64dd28 -P COM8 -b 115200 -v -U fuse5:w:0xd9:m
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -539,7 +539,7 @@ You can lock a device by manipulating the Lock Key register. A locked device can
 
 First, try reading the Lock Key register. Specify `-U lock:r:-:h`.
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U lock:r:-:h -v
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -571,7 +571,7 @@ The Lock Key register is 4 bytes long, and its value is `0x5c,0xc5,0xc5,0x5c`.
 
 If you write a different value to the register, the device becomes locked. Here, try writing `0x00`.
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U lock:w:0x00:m -v
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -601,7 +601,7 @@ Avrdude done.  Thank you.
 
 Read the Lock Key register again.
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U lock:r:-:h -v
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -633,7 +633,7 @@ Because the device is locked, the UPDI communication cannot read the device sign
 
 As the error message says, retry with the `-F` option.
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U lock:r:-:h -v -F
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -680,7 +680,7 @@ Avrdude done.  Thank you.
 
 As the device is locked, you still cannot read the Lock Key register. To make the device readable again through UPDI, you need to erase the device. To erase the device, specify `-e`.
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -e -v
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -713,7 +713,7 @@ The error messages are confusing, but it shows "Unlocking the chip and trying ag
 
 If you read the Lock Key register again, you will see it has returned to its original value.
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U lock:r:-:h
 Reading lock memory ...
 Writing 4 bytes to output file <stdout>
@@ -727,7 +727,7 @@ Avrdude done.  Thank you.
 Try locking the device and switching the UPDI pin to GPIO at the same time.
 Specify `-U lock:w:0x00:m` and `-U fuse5:w:0xc9:m` together.
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U lock:w:0x00:m -U fuse5:w:0xc9:m -v
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -764,7 +764,7 @@ Avrdude done.  Thank you.
 
 Read the Lock Key register as-is.
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U lock:r:-:h -v
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -792,7 +792,7 @@ The UPDI link could not be established.
 
 Press the START button and try again.
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U lock:r:-:h -v
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -826,7 +826,7 @@ You can recover it by specifying the `-e` option in the avrdude command, but alt
 
 After holding down the START button for more than 5 seconds, reading the Lock Key register shows that it has returned to its original value.
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U lock:r:-:h
 Reading lock memory ...
 Writing 4 bytes to output file <stdout>
@@ -837,7 +837,7 @@ Avrdude done.  Thank you.
 
 Erasing the device does not clear the fuse settings, so the UPDI pin configuration remains unchanged.
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U fuse5:r:-:h
 Reading fuse5/syscfg0 memory ...
 Writing 1 byte to output file <stdout>
@@ -848,7 +848,7 @@ Avrdude done.  Thank you.
 
 To restore the UPDI pin setting, you need to write the original value back.
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U fuse5:w:0xd9:m
 Reading 1 byte for fuse5/syscfg0 from input file 0xd9
 Writing 1 byte (0xD9) to fuse5/syscfg0, 1 byte written, 1 verified
@@ -868,7 +868,7 @@ Use `-p t1604` to specify the device name.
 To read SYSCFG0, specify `-U fuse5:r:-:h`.
 `fuse5` indicates SYSCFG0, `r` means read, `-` means standard output, and `h` means hexadecimal output.
 
-```
+```console
 > avrdude -c serialupdi -p t1604 -P COM8 -b 115200 -v -U fuse5:r:-:h
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -905,7 +905,7 @@ Use `-U fuse5:w:0xf2:m` to set SYSCFG0 to 0xf2. `w` means write, and `m` means i
 
 Note that if you change the RSTPINCFG bits to 2 (SYSCFG0: 0xfa), the UPDI pin becomes the RESET pin.
 
-```
+```console
 > avrdude -c serialupdi -p t1604 -P COM8 -b 115200 -v -U fuse5:w:0xf2:m
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -937,7 +937,7 @@ Avrdude done.  Thank you.
 
 Read SYSCFG0 again. Since the UPDI pin has been changed to GPIO, the UPDI link cannot be established, and the read fails.
 
-```
+```console
 > avrdude -c serialupdi -p t1604 -P COM8 -b 115200 -v -U fuse5:r:-:h
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -968,7 +968,7 @@ With that state, change the RSTPINCFG bits back to 1 and restore the UPDI pin.
 
 Use `-U fuse5:w:0xf6:m` to set SYSCFG0 back to 0xf6.
 
-```
+```console
 > avrdude -c serialupdi -p t1604 -P COM8 -b 115200 -v -U fuse5:w:0xf6:m
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -1020,7 +1020,7 @@ Use `-p 16la14` to specify the device name.
 To read PINCFG, specify `-U fuse3:r:-:h` (or `-U pincfg:r:-:h`).
 `fuse3` indicates PINCFG, `r` means read, `-` means standard output, and `h` means hexadecimal output.
 
-```
+```console
 > avrdude -c serialupdi -p 16la14 -P COM8 -b 115200 -v -U fuse3:r:-:h
 Avrdude version 8.3
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -1055,7 +1055,7 @@ The default value of PINCFG is 0x02.
 Change the UPDIPINCFG bit (Bit 1) from 1 to 0 to switch the UPDI pin to GPIO.
 Use `-U fuse3:w:0x00:m` to set PINCFG to 0x00. `w` means write, and `m` means immediate value.
 
-```
+```console
 > avrdude -c serialupdi -p 16la14 -P COM8 -b 115200 -v -U fuse3:w:0x00:m
 Avrdude version 8.3
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS

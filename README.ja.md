@@ -398,7 +398,7 @@ J3の6番ピンの機能はJ4にジャンパーピンを挿すことでRTSかDTR
 
 今回使用するコマンドは以下のようになります。
 
-```
+```console
 > avrdude -c <書き込み装置> -p <デバイス名> -P <ポート名> -b <ボーレート> -v -U <メモリ操作命令>
 ```
 
@@ -423,7 +423,7 @@ AVR64DD28のUPDIピンの設定は、SYSCFG0ヒューズのUPDIPINCFGビット�
 SYSCFG0を読むには `-U fuse5:r:-:h` (あるいは `-U syscfg0:r:-:h`) を指定します。
 `fuse5` がSYSCFG0を示し、`r` は読み込み、`-` は標準出力、`h` は16進数を意味します。
 
-```
+```console
 > avrdude -c serialupdi -p 64dd28 -P COM8 -b 115200 -v -U fuse5:r:-:h
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -458,7 +458,7 @@ SYSCFG0のデフォルト値は0xd0ですが、現在は0xd9が設定されて�
 UPDIPINCFGビット (Bit 4) を1から0に変更し、UPDIピンをGPIOに変更してみます。
 `-U fuse5:w:0xc9:m` でSYSCFG0の値を0xc9に変更します。`w` は書き込み、`m` は即値を意味します。
 
-```
+```console
 > avrdude -c serialupdi -p 64dd28 -P COM8 -b 115200 -v -U fuse5:w:0xc9:m
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -490,7 +490,7 @@ Avrdude done.  Thank you.
 
 再度SYSCFG0ヒューズを読み込んでみます。UPDIピンがGPIOに変更されてしまったため、UPDIのリンクが確立できず、失敗してしまいます。
 
-```
+```console
 > avrdude -c serialupdi -p 64dd28 -P COM8 -b 115200 -v -U fuse5:r:-:h
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -521,7 +521,7 @@ STARTボタンを押下すると、一時的にUPDIが使用可能になりま�
 
 `-U fuse5:w:0xd9:m` でSYSCFG0の値を0xd9に変更します。
 
-```
+```console
 > avrdude -c serialupdi -p 64dd28 -P COM8 -b 115200 -v -U fuse5:w:0xd9:m
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -557,7 +557,7 @@ Lock Keyレジスターを操作することでデバイスをロックできま
 
 まずはLock Keyレジスターの内容を読み取ってみます。`-U lock:r:-:h` を指定します。
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U lock:r:-:h -v
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -589,7 +589,7 @@ Lock Keyレジスターは4バイトで、値は `0x5c,0xc5,0xc5,0x5c` になっ
 
 元の値と違う値を書き込むとデバイスがロックされます。ここでは `0x00` を書いてみます。
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U lock:w:0x00:m -v
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -619,7 +619,7 @@ Avrdude done.  Thank you.
 
 そのまま、Lock Keyレジスターの内容を読み取ってみましょう。
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U lock:r:-:h -v
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -651,7 +651,7 @@ Avrdude done.  Thank you.
 
 エラーメッセージに書かれているとおり、`-F` オプションを指定して再実行してみます。
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U lock:r:-:h -v -F
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -700,7 +700,7 @@ Avrdude done.  Thank you.
 
 UPDIでデバイスの読み書きをできるようにするためには、デバイスを消去してアンロックする必要があります。デバイスを消去するには `-e` を指定します。
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -e -v
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -733,7 +733,7 @@ Avrdude done.  Thank you.
 
 Lock Keyレジスターを読んでみると、元の値に戻っているのが分かります。
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U lock:r:-:h
 Reading lock memory ...
 Writing 4 bytes to output file <stdout>
@@ -747,7 +747,7 @@ Avrdude done.  Thank you.
 デバイスのロックと、UPDIピンのGPIOへの変更を同時に行ってみます。
 `-U lock:w:0x00:m` と `-U fuse5:w:0xc9:m` を同時に指定します。
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U lock:w:0x00:m -U fuse5:w:0xc9:m -v
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -784,7 +784,7 @@ Avrdude done.  Thank you.
 
 そのまま、Lock Keyレジスターの内容を読み取ってみましょう。
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U lock:r:-:h -v
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -812,7 +812,7 @@ UPDIのリンク確立に失敗しています。
 
 STARTボタンを押して、再度試してみます。
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U lock:r:-:h -v
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -846,7 +846,7 @@ avrdudeコマンドに `-e` オプションを指定すれば復帰できます�
 
 STARTボタンを5秒以上長押しした後に、Lock Keyレジスターを読んでみると元の値に戻っているのが確認できます。
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U lock:r:-:h
 Reading lock memory ...
 Writing 4 bytes to output file <stdout>
@@ -857,7 +857,7 @@ Avrdude done.  Thank you.
 
 デバイスの消去では、ヒューズの設定は消えませんので、UPDIピンの設定はそのままになっています。
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U fuse5:r:-:h
 Reading fuse5/syscfg0 memory ...
 Writing 1 byte to output file <stdout>
@@ -868,7 +868,7 @@ Avrdude done.  Thank you.
 
 UPDIピンの設定を戻すには元の値を書き込む必要があります。
 
-```
+```console
 > avrdude -c serialupdi -b 115200 -P COM8 -p 64dd28 -U fuse5:w:0xd9:m
 Reading 1 byte for fuse5/syscfg0 from input file 0xd9
 Writing 1 byte (0xD9) to fuse5/syscfg0, 1 byte written, 1 verified
@@ -888,7 +888,7 @@ ATtiny1604のUPDIピンの設定は、SYSCFG0ヒューズのRSTPINCFGビット�
 SYSCFG0を読むには `-U fuse5:r:-:h` を指定します。
 `fuse5` がSYSCFG0を示し、`r` は読み込み、`-` は標準出力、`h` は16進数を意味します。
 
-```
+```console
 > avrdude -c serialupdi -p t1604 -P COM8 -b 115200 -v -U fuse5:r:-:h
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -925,7 +925,7 @@ RSTPINCFGビット (Bit 3:2) を1から0に変更し、UPDIピンをGPIOに変�
 
 なお、RSTPINCFGビットを2に変更すれば (SYSCFG0: 0xfa)、UPDIピンはRESETピンになります。
 
-```
+```console
 > avrdude -c serialupdi -p t1604 -P COM8 -b 115200 -v -U fuse5:w:0xf2:m
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -957,7 +957,7 @@ Avrdude done.  Thank you.
 
 再度SYSCFG0ヒューズを読み込んでみます。UPDIピンがGPIOに変更されてしまったため、UPDIのリンクが確立できず、失敗してしまいます。
 
-```
+```console
 > avrdude -c serialupdi -p t1604 -P COM8 -b 115200 -v -U fuse5:r:-:h
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -988,7 +988,7 @@ STARTボタンを押下すると、一時的にUPDIが使用可能になりま�
 
 `-U fuse5:w:0xf6:m` でSYSCFG0の値を0xf6に変更します。
 
-```
+```console
 > avrdude -c serialupdi -p t1604 -P COM8 -b 115200 -v -U fuse5:w:0xf6:m
 Avrdude version 8.1
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -1041,7 +1041,7 @@ AVR16LA14のUPDIピンの設定は、PINCFGヒューズのUPDIPINCFGビットで
 PINCFGを読むには `-U fuse3:r:-:h` (あるいは `-U pincfg:r:-:h`) を指定します。
 `fuse3` がPINCFGを示し、`r` は読み込み、`-` は標準出力、`h` は16進数を意味します。
 
-```
+```console
 > avrdude -c serialupdi -p 16la14 -P COM8 -b 115200 -v -U fuse3:r:-:h
 Avrdude version 8.3
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
@@ -1076,7 +1076,7 @@ PINCFGのデフォルト値である0x02が設定されていることが分か�
 UPDIPINCFGビット (Bit 1) を1から0に変更し、UPDIピンをGPIOに変更してみます。
 `-U fuse3:w:0x00:m` でPINCFGの値を0x00に変更します。`w` は書き込み、`m` は即値を意味します。
 
-```
+```console
 > avrdude -c serialupdi -p 16la14 -P COM8 -b 115200 -v -U fuse3:w:0x00:m
 Avrdude version 8.3
 Copyright see https://github.com/avrdudes/avrdude/blob/main/AUTHORS
