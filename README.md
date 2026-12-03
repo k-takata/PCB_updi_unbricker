@@ -183,6 +183,8 @@ For AVR Dx/Ex series, locked devices may not accept the NVMPROG key in some case
   - ATtiny402
 * tinyAVR 1 series
   - ATtiny412
+* tinyAVR 2 series
+  - ATtiny3224
 
 ## Usage
 

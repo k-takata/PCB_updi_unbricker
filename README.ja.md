@@ -193,6 +193,8 @@ AVR Dx/Exシリーズの場合、デバイスがロックされているとNVMPR
   - ATtiny402
 * tinyAVR 1 シリーズ
   - ATtiny412
+* tinyAVR 2 シリーズ
+  - ATtiny3224
 
 
 ## 使用方法
