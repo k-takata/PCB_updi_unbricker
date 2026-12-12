@@ -177,6 +177,8 @@ For AVR Dx/Ex series, locked devices may not accept the NVMPROG key in some case
   - AVR64DD32
 * AVR DU series
   - AVR64DU32
+* AVR EA series
+  - AVR64EA28
 * AVR EB series
   - AVR16EB14
 * AVR LA series
@@ -189,6 +191,7 @@ For AVR Dx/Ex series, locked devices may not accept the NVMPROG key in some case
   - ATtiny412
 * tinyAVR 2 series
   - ATtiny3224
+  - ATtiny3226
 
 ## Usage
 

@@ -187,6 +187,8 @@ AVR Dx/Exシリーズの場合、デバイスがロックされているとNVMPR
   - AVR64DD32
 * AVR DU シリーズ
   - AVR64DU32
+* AVR EA シリーズ
+  - AVR64EA28
 * AVR EB シリーズ
   - AVR16EB14
 * AVR LA シリーズ
@@ -199,6 +201,7 @@ AVR Dx/Exシリーズの場合、デバイスがロックされているとNVMPR
   - ATtiny412
 * tinyAVR 2 シリーズ
   - ATtiny3224
+  - ATtiny3226
 
 
 ## 使用方法
