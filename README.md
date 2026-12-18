@@ -160,8 +160,8 @@ For AVR Dx/Ex series, locked devices may not accept the NVMPROG key in some case
 | **AVR LA** | **Yes** | PF7 (UPDI) / PF6 (RESET) | `PINCFG.UPDIPINCFG = 0` | Recovery requires **HV pulse (≤ 8.5 V) on PF6 (RESET)** |
 | **megaAVR 0** | **No** | Dedicated UPDI / PF6 (RESET) | `SYSCFG0` (No `UPDIPINCFG`) | Always operates as UPDI (PF6 configurable as RESET/GPIO) |
 | **tinyAVR 0 / 1**<br>(All packages) | **Yes** | **PA0** (Shared UPDI / RESET / GPIO) | `SYSCFG0.RSTPINCFG[1:0]`<br>- `0x0`: GPIO / `0x1`: UPDI / `0x2`: RESET | **No RESET separation**. Recovery requires **12 V HV pulse on PA0** when set to GPIO/RESET |
-| **tinyAVR 2**<br>(14-pin) | **Yes** | **PA0** (Shared UPDI / RESET / GPIO) | `SYSCFG0.RSTPINCFG[1:0]`<br>- `0x0`: GPIO / `0x1`: UPDI / `0x2`: RESET | **No RESET separation**. Recovery requires **9 – 12 V HV pulse on PA0** when set to GPIO/RESET |
-| **tinyAVR 2**<br>(20 / 24-pin) | **Yes** | **PA0** (Shared UPDI / RESET / GPIO)<br>**PB4** (Alternate RESET pin) | `SYSCFG0.RSTPINCFG[1:0]`<br>- `0x3`: **UPDI (PA0) + RESET (PB4)** | **PB4 can be separated as external RESET**. Recovery requires **9 – 12 V HV pulse on PA0** if PA0 is changed |
+| **tinyAVR 2**<br>(14-pin) | **Yes** | **PA0** (Shared UPDI / RESET / GPIO) | `SYSCFG0.RSTPINCFG[1:0]`<br>- `0x0`: GPIO / `0x1`: UPDI / `0x2`: RESET | **No RESET separation**. Recovery requires **12 V HV pulse on PA0** when set to GPIO/RESET |
+| **tinyAVR 2**<br>(20 / 24-pin) | **Yes** | **PA0** (Shared UPDI / RESET / GPIO)<br>**PB4** (Alternate RESET pin) | `SYSCFG0.RSTPINCFG[1:0]`<br>- `0x3`: **UPDI (PA0) + RESET (PB4)** | **PB4 can be separated as external RESET**. Recovery requires **12 V HV pulse on PA0** if PA0 is changed |
 
 **Reference material:**
 

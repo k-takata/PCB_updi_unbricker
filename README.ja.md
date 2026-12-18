@@ -169,8 +169,8 @@ AVR Dx/Exシリーズの場合、デバイスがロックされているとNVMPR
 | **AVR LA** | **可能** | PF7 (UPDI) / PF6 (RESET) | `PINCFG.UPDIPINCFG = 0` | 復旧には **PF6 (RESET) にHVパルス (≦8.5V)** が必要 |
 | **megaAVR 0** | **不可** | UPDI専用 / PF6 (RESET) | `SYSCFG0` (`UPDIPINCFG`なし) | 常にUPDIとして動作 (PF6はRESET/GPIO切替可) |
 | **tinyAVR 0 / 1**<br>(全パッケージ) | **可能** | **PA0** (UPDI / RESET / GPIO 共通) | `SYSCFG0.RSTPINCFG[1:0]`<br>・`0x0`: GPIO / `0x1`: UPDI / `0x2`: RESET | **RESET分離不可**。GPIO/RESET設定時は**PA0に12VのHVパルス**で復旧 |
-| **tinyAVR 2**<br>(14ピン品) | **可能** | **PA0** (UPDI / RESET / GPIO 共通) | `SYSCFG0.RSTPINCFG[1:0]`<br>・`0x0`: GPIO / `0x1`: UPDI / `0x2`: RESET | **RESET分離不可**。GPIO/RESET設定時は**PA0に9V〜12VのHVパルス**で復旧 |
-| **tinyAVR 2**<br>(20・24ピン品) | **可能** | **PA0** (UPDI / RESET / GPIO 共通)<br>**PB4** (代替RESETピン) | `SYSCFG0.RSTPINCFG[1:0]`<br>・`0x3`: **UPDI (PA0) + RESET (PB4)** | **PB4を外部RESETとして分離可能**。PA0変更時はPA0へ9V〜12VのHVパルス印加で復旧 |
+| **tinyAVR 2**<br>(14ピン品) | **可能** | **PA0** (UPDI / RESET / GPIO 共通) | `SYSCFG0.RSTPINCFG[1:0]`<br>・`0x0`: GPIO / `0x1`: UPDI / `0x2`: RESET | **RESET分離不可**。GPIO/RESET設定時は**PA0に12VのHVパルス**で復旧 |
+| **tinyAVR 2**<br>(20・24ピン品) | **可能** | **PA0** (UPDI / RESET / GPIO 共通)<br>**PB4** (代替RESETピン) | `SYSCFG0.RSTPINCFG[1:0]`<br>・`0x3`: **UPDI (PA0) + RESET (PB4)** | **PB4を外部RESETとして分離可能**。PA0変更時はPA0へ12VのHVパルス印加で復旧 |
 
 **参考資料:**
 
